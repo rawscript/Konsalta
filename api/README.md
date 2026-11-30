@@ -21,6 +21,67 @@ all `/api/` URLs. The workspace's VS Code Live Server setting also ignores
 the repository root; they bypass application authentication and may expose
 server files. Use `npm start` to test the admin page and API.
 
+## Deploying on Render
+
+Create a **Web Service**, not a Static Site. Configure it to use the `api`
+directory as its root directory:
+
+| Render setting | Value |
+| --- | --- |
+| Runtime | Node |
+| Root Directory | `api` |
+| Build Command | `npm ci` |
+| Start Command | `npm start` |
+
+This app reads `PORT` from the environment and falls back to `3000` when it is
+unset. Render normally provides its own `PORT` (currently `10000`) and routes
+web traffic to that port. You usually should **not** override it. If you
+specifically need port `3000` on Render, set the Web Service environment
+variable `PORT` to `3000`; the server binds to `0.0.0.0` so Render can reach it.
+For local use, leave `PORT` unset or set it to `3000`.
+
+The app uses the built-in `node:sqlite` module, which requires Node.js 22.5 or
+newer. The package pins the supported range to `>=22.5.0 <25.0.0`. Older
+Render services may still be configured to use Node 20; set `NODE_VERSION` in
+the Render service environment to a supported Node 22 or 24 release, then
+redeploy. Check the deploy log for the actual Node version and any
+`node:sqlite` import or database startup errors.
+
+Set these Render environment variables (use the actual `onrender.com` URL or
+your verified custom domain):
+
+```text
+NODE_ENV=production
+PUBLIC_SITE_URL=https://YOUR-SERVICE.onrender.com
+TRUST_PROXY_HOPS=1
+NEWSLETTER_ADMIN_USER=your-private-admin-name
+NEWSLETTER_ADMIN_PASSWORD=a-unique-random-password-at-least-16-characters
+NEWSLETTER_DB_PATH=/var/data/newsletter.json
+INSIGHTS_CONTENT_PATH=/var/data/insights-content.json
+SMTP_HOST=your-mail-host
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=your-sending-mailbox
+SMTP_PASSWORD=your-mailbox-password
+SMTP_FROM=your-verified-sending-address
+CONTACT_TO=your-contact-inbox
+```
+
+Attach a Render persistent disk mounted at `/var/data` before relying on
+newsletter subscriptions or saved Insights edits. Without a persistent disk,
+SQLite data on Render's filesystem can be lost when the service restarts or
+redeploys. The disk option and pricing depend on the Render plan. The `.json`
+path suffixes above are retained for compatibility; the application stores
+SQLite databases at the corresponding `.sqlite` paths.
+
+After deployment, verify `https://YOUR-SERVICE.onrender.com/` loads the site,
+`/admin` prompts for the configured credentials, and `/api/insights/content`
+returns JSON. A subscription only completes when SMTP accepts the confirmation
+email. If it fails, check the Render service logs and verify SMTP credentials,
+sender authorization, provider outbound-SMTP policy, and inbox delivery. Port
+configuration alone does not configure SMTP. Avoid running newsletter campaigns
+until confirmation and unsubscribe flows have been tested end-to-end.
+
 ## Configuration
 
 Copy `.env.example` to `.env`, set `NEWSLETTER_ADMIN_USER` to a private
@@ -39,7 +100,7 @@ not configure a login by itself. After changing `.env`, restart `npm start`.
 
 | Variable | Purpose |
 | --- | --- |
-| `PORT` | HTTP port; defaults to `3000`. |
+| `PORT` | HTTP port; defaults to `3000` locally. Hosting platforms such as Render provide their own value unless explicitly overridden. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` | SMTP connection settings. |
 | `SMTP_USER`, `SMTP_PASSWORD` | SMTP authentication. The password is required and must be set outside source control. |
 | `SMTP_FROM` | Optional authenticated sender address; defaults to `SMTP_USER`. |

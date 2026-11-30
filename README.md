@@ -71,3 +71,13 @@ sending additionally needs the mail provider's SMTP settings.
 The newsletter requires a configured SMTP account, public HTTPS site URL, and
 persistent data path. SMTP secrets and subscriber data must never be committed
 to the repository.
+
+### Render deployment note
+
+Use a Render **Web Service** with root directory `api`, build command `npm ci`,
+and start command `npm start`. The server defaults to port `3000` locally, but
+Render supplies `PORT` (typically `10000`) and the app uses that value unless
+you explicitly override it. The current app also requires Node `>=22.5.0
+<25.0.0` for its built-in SQLite module. See the [Render deployment
+instructions](api/README.md#deploying-on-render) for required environment
+variables, persistent disk setup, and checks for admin and newsletter email.
