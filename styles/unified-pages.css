@@ -1,0 +1,278 @@
+/* Shared visual shell for Contact, Governance, Consultant Onboarding and FAQ.
+   Page copy and form behavior remain unchanged. */
+
+body {
+  background: var(--bg);
+  font-family: "Manrope", "Plus Jakarta Sans", sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.section-title {
+  font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+}
+
+/* Contact */
+.intro {
+  min-height: 360px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(242, 101, 34, 0.14), transparent 58%),
+    linear-gradient(rgba(11, 45, 83, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 45, 83, 0.025) 1px, transparent 1px),
+    var(--bg);
+  background-size: auto, 48px 48px, 48px 48px, auto;
+}
+
+.intro .eyebrow {
+  color: var(--orange-deep);
+  font-family: var(--font);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.intro h1,
+.faq-hero h1,
+.governance-hero h1 {
+  color: var(--navy);
+  font-family: "Plus Jakarta Sans", var(--font);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.contact-card {
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.intro .badge,
+.intro .eyebrow,
+.intro h1,
+.intro > p:last-child,
+.contact-card,
+.contact-copy > *,
+.contact-form > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.contact-form input:not([type="radio"]),
+.contact-form select,
+.contact-form textarea {
+  border-radius: var(--r-sm);
+}
+
+.form-footer button,
+.submit-btn {
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--orange);
+  color: var(--navy-deep);
+  box-shadow: 0 4px 0 var(--orange-deep);
+  font-weight: 800;
+}
+
+/* FAQ (styles live in faq.css) */
+
+/* Consultant onboarding */
+.consultant-onboarding-page body,
+body:has(.consultant-form) {
+  background: var(--bg);
+}
+
+.progress-container {
+  position: sticky;
+  top: var(--header-h, 68px);
+  z-index: 90;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-sm);
+}
+
+.consultant-onboarding .intro,
+.intro:has(+ .form-container) {
+  max-width: none;
+  width: 100%;
+  min-height: 390px;
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(242, 101, 34, 0.14), transparent 58%),
+    linear-gradient(rgba(11, 45, 83, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 45, 83, 0.025) 1px, transparent 1px),
+    var(--bg);
+  background-size: auto, 48px 48px, 48px 48px, auto;
+}
+
+.intro:has(+ .form-container) h1 {
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: 1;
+}
+
+.form-container {
+  max-width: 1080px;
+}
+
+.form-section {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(11, 45, 83, 0.05);
+}
+
+.form-section.expanded,
+.form-section:has(.section-header[aria-expanded="true"]) {
+  border-color: rgba(242, 101, 34, 0.30);
+}
+
+.section-header {
+  border-radius: 18px;
+}
+
+.section-number {
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  border-radius: 12px;
+}
+
+/* Governance */
+.governance-hero {
+  min-height: 430px;
+  display: grid;
+  align-items: center;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    var(--navy-deep);
+  background-size: 48px 48px;
+  color: #fff;
+}
+
+.governance-hero-inner {
+  width: min(100% - 40px, 1240px);
+  margin-inline: auto;
+  padding-block: 72px;
+}
+
+.governance-hero h1 {
+  max-width: 12em;
+  margin: 18px 0 22px;
+  color: #fff;
+  font-size: clamp(58px, 9vw, 112px);
+  line-height: 0.92;
+  white-space: normal;
+}
+
+.governance-hero-copy {
+  max-width: 680px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.governance-hero-copy p {
+  color: inherit;
+  font-size: clamp(17px, 2vw, 21px);
+  margin: 0 0 12px;
+}
+
+.governance-hero-copy small {
+  color: var(--orange-light);
+  font-weight: 800;
+}
+
+.strip {
+  position: sticky;
+  top: 72px;
+  background: var(--orange);
+  border-bottom: 1px solid rgba(11, 45, 83, 0.12);
+}
+
+.sec {
+  scroll-margin-top: 126px;
+}
+
+.panel,
+.panel.alt {
+  background: var(--navy);
+  color: #fff;
+}
+
+.panel.alt {
+  background: var(--orange);
+  color: var(--navy-deep);
+}
+
+.panel::after,
+.panel.alt::after {
+  opacity: 0.35;
+}
+
+.body {
+  background: var(--bg);
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(11, 45, 83, 0.06);
+}
+
+.item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(11, 45, 83, 0.10);
+}
+
+@media (max-width: 850px) {
+  .site-header .header-btn {
+    display: none;
+  }
+
+  .strip {
+    top: 68px;
+  }
+
+  .progress-container {
+    top: var(--header-h, 60px);
+  }
+}
+
+@media (max-width: 600px) {
+  .intro {
+    min-height: 350px;
+  }
+
+  .intro h1,
+  .faq-hero h1,
+  .intro:has(+ .form-container) h1 {
+    font-size: clamp(38px, 13vw, 52px);
+  }
+
+  .faq-page {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .faq-hero::before {
+    width: 42px;
+    box-shadow: 54px 0 0 var(--orange), -54px 0 0 var(--orange);
+  }
+
+  .governance-hero {
+    min-height: 390px;
+  }
+
+  .governance-hero h1 {
+    font-size: clamp(48px, 16vw, 72px);
+  }
+
+  .progress-container {
+    padding-inline: 12px;
+  }
+}

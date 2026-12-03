@@ -3,35 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#061a32" />
     <meta
       name="description"
       content="Answers to common questions about Konsalta, our services, and how to get in touch."
     />
     <title>Frequently Asked Questions | Konsalta</title>
     <link rel="icon" href="./public/favicon.ico" type="image/x-icon" />
+    <link rel="manifest" href="./public/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles/tokens.css" />
-    <link rel="stylesheet" href="styles/header.css" />
-    <link rel="stylesheet" href="styles/footer.css" />
+    <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/faq.css" />
-    <link rel="stylesheet" href="styles/tablet-nav.css" />
     <link rel="stylesheet" href="styles/theme.css" />
+    <link rel="stylesheet" href="styles/unified-pages.css" />
     <script src="scripts/header.js" defer></script>
+    <script src="scripts/footer.js" defer></script>
     <script src="scripts/theme.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a href="index.html" class="logo" aria-label="Konsalta Home">
-        <span class="logo-dot">
-          <picture>
-            <source media="(max-width: 850px)" srcset="public/Logo-5.png" />
-            <img src="public/Logo-3.png" alt="Konsalta Logo" />
-          </picture>
+      <a
+        href="index.html"
+        class="logo"
+        aria-label="Konsalta — Go to Home"
+        title="Go to Home"
+      >
+        <picture>
+          <source media="(max-width: 1080px)" srcset="public/Logo-5.png" />
+          <img src="public/Logo-3.png" alt="Konsalta Logo" />
+        </picture>
+        <span class="logo-home-cue" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V20h5v-6h4v6h5V9.5" />
+          </svg>
+          <span class="logo-home-text">Home</span>
         </span>
       </a>
       <button
@@ -45,166 +57,373 @@
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
-      <nav class="header-nav" id="primary-navigation">
+      <nav class="header-nav" id="primary-navigation" aria-label="Primary">
+        <a href="index.html" class="mobile-nav-home"><span>Home</span></a>
+        <a href="aboutUs.html"><span>About</span> <span>Konsalta</span></a>
         <a href="services.html"><span>Our</span> <span>Services</span></a>
-        <a href="services.html"
-          ><span>Explore Our</span> <span>Services</span></a
-        >
         <a href="whyUs.html"><span>Why</span> <span>Konsalta</span></a>
+        <a href="insights.html"><span>Our</span> <span>Insights</span></a>
+        <a href="contactUs.html"><span>Contact</span> <span>Us</span></a>
         <a href="consultant-onboarding.html" class="mobile-nav-contact"
-          ><span>Engage</span> <span>with Us</span></a
+          ><span>Apply to join</span> <span>Our Network</span></a
         >
       </nav>
-      <a href="contactUs.html" class="header-btn"
-        >Contact Us
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
+      <a href="consultant-onboarding.html" class="btn header-btn"
+        >Apply to join Our Network</a
+      >
     </header>
 
     <main class="faq-page">
-      <section class="faq-hero" aria-labelledby="faq-title">
-        <p class="faq-eyebrow">Help &amp; information</p>
-        <h1 id="faq-title">Frequently Asked Questions</h1>
-        <p>
-          Learn more about Konsalta, the work we do, and how to start a
-          conversation with our team.
-        </p>
+      <section class="faq-hero-band" aria-labelledby="faq-title">
+        <div class="faq-hero">
+          <p class="badge">Help &amp; information</p>
+          <h1 id="faq-title">
+            <span class="t-navy">Frequently Asked</span>
+            <span class="t-orange t-underline">Questions.</span>
+          </h1>
+          <p>
+            Learn more about Konsalta, our network-driven model, and how to
+            start a conversation with our team.
+          </p>
+
+          <div class="faq-controls">
+            <label class="faq-search" for="faqSearch">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="faqSearch"
+                type="search"
+                placeholder="Search questions (e.g. Harare, services, network)…"
+                autocomplete="off"
+              />
+            </label>
+            <div class="faq-filters" role="group" aria-label="Filter questions by topic">
+              <button type="button" class="faq-filter is-active" data-filter="all">
+                All
+              </button>
+              <button type="button" class="faq-filter" data-filter="about">
+                About Konsalta
+              </button>
+              <button type="button" class="faq-filter" data-filter="services">
+                Services &amp; Model
+              </button>
+              <button type="button" class="faq-filter" data-filter="engage">
+                Working With Us
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="faq-list" aria-label="Questions and answers">
-        <details class="faq-item">
-          <summary>What is Konsalta?</summary>
-          <div class="faq-answer">
+      <div class="faq-layout">
+        <aside class="faq-aside" aria-label="Direct support">
+          <div class="faq-aside-card">
+            <p class="faq-aside-eyebrow">Still have questions?</p>
+            <h2>Let’s discuss your mandate.</h2>
             <p>
-              Konsalta is a women-led, Africa-focused research, consulting, and
-              advisory firm. We work with organisations to translate evidence
-              into action, strengthen institutional capability, and support
-              lasting impact.
+              Can’t find what you need here? Reach out directly and our team
+              will respond within two business days.
             </p>
+            <div class="faq-aside-stats" aria-label="Konsalta quick facts">
+              <div>
+                <span class="stat-k">Base</span>
+                <strong class="stat-v">Harare, ZW</strong>
+              </div>
+              <div>
+                <span class="stat-k">Reach</span>
+                <strong class="stat-v">Pan-African</strong>
+              </div>
+            </div>
+            <div class="faq-aside-actions">
+              <a href="contactUs.html" class="btn">Start a Conversation</a>
+              <a href="consultant-onboarding.html" class="faq-aside-link">
+                Apply to join our consultant network →
+              </a>
+            </div>
+            <div class="faq-aside-meta">
+              <span>Direct email</span>
+              <a href="mailto:engage@konsaltahub.org">engage@konsaltahub.org</a>
+            </div>
           </div>
-        </details>
+        </aside>
 
-        <details class="faq-item">
-          <summary>Who does Konsalta work with?</summary>
-          <div class="faq-answer">
-            <p>
-              We work with governments and public institutions, development
-              partners and international organisations, private sector
-              organisations, academic and research institutions, and civil
-              society.
-            </p>
+        <section class="faq-content" aria-label="Questions and answers">
+          <div class="faq-toolbar">
+            <span class="faq-count" id="faqCount">7 questions</span>
+            <button type="button" class="faq-toggle-all" id="faqToggleAll">
+              Expand all
+            </button>
           </div>
-        </details>
 
-        <details class="faq-item">
-          <summary>What services does Konsalta provide?</summary>
-          <div class="faq-answer">
-            <p>
-              Our work spans research and evaluation, strategy and advisory,
-              market intelligence and insights, and policy and systems. Visit
-              <a href="services.html">Our Services</a> for more detail.
-            </p>
-          </div>
-        </details>
+          <div class="faq-list" id="faqList">
+            <details class="faq-item" data-category="about" open>
+              <summary>
+                <span class="faq-num">01</span>
+                <span class="faq-q">What is Konsalta?</span>
+                <span class="faq-tag">About</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Konsalta is a women-led, Africa-focused research, consulting,
+                  and advisory firm. We work with organisations to translate
+                  evidence into action, strengthen institutional capability, and
+                  support lasting impact.
+                </p>
+              </div>
+            </details>
 
-        <details class="faq-item">
-          <summary>Where is Konsalta based, and where does it work?</summary>
-          <div class="faq-answer">
-            <p>
-              Konsalta is based in Harare, Zimbabwe, and is focused on work
-              across Africa and beyond, combining local and regional insight
-              with a global perspective.
-            </p>
-          </div>
-        </details>
+            <details class="faq-item" data-category="about">
+              <summary>
+                <span class="faq-num">02</span>
+                <span class="faq-q">Who does Konsalta work with?</span>
+                <span class="faq-tag">About</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  We work with governments and public institutions, development
+                  partners and international organisations, private sector
+                  organisations, academic and research institutions, and civil
+                  society.
+                </p>
+              </div>
+            </details>
 
-        <details class="faq-item">
-          <summary>
-            How does Konsalta tailor its work to each organisation?
-          </summary>
-          <div class="faq-answer">
-            <p>
-              We shape our approach around each organisation’s mandate and
-              needs. Our agile, network-driven model brings together the
-              relevant core team members and specialist expertise for the work.
-            </p>
-          </div>
-        </details>
+            <details class="faq-item" data-category="services">
+              <summary>
+                <span class="faq-num">03</span>
+                <span class="faq-q">What services does Konsalta provide?</span>
+                <span class="faq-tag">Services</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Our work spans research and evaluation, strategy and advisory,
+                  market intelligence and insights, and policy and systems.
+                  Visit <a href="services.html">Our Services</a> for more
+                  detail.
+                </p>
+              </div>
+            </details>
 
-        <details class="faq-item">
-          <summary>How can I discuss a project with Konsalta?</summary>
-          <div class="faq-answer">
-            <p>
-              Use the <a href="contactUs.html">Contact Us</a> page to share your
-              enquiry and the support you are looking for. Our team can then
-              discuss the appropriate next steps.
-            </p>
-          </div>
-        </details>
+            <details class="faq-item" data-category="about">
+              <summary>
+                <span class="faq-num">04</span>
+                <span class="faq-q">
+                  Where is Konsalta based, and where does it work?
+                </span>
+                <span class="faq-tag">About</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Konsalta is based in Harare, Zimbabwe, and is focused on work
+                  across Africa and beyond, combining local and regional insight
+                  with a global perspective.
+                </p>
+              </div>
+            </details>
 
-        <details class="faq-item">
-          <summary>
-            How can a consultant express interest in joining the network?
-          </summary>
-          <div class="faq-answer">
-            <p>
-              Visit the
-              <a href="consultant-onboarding.html">Join Our Network</a>
-              page for information about the consultant network. The page
-              currently notes that online submission is unavailable; you can
-              contact Konsalta to ask about next steps.
-            </p>
+            <details class="faq-item" data-category="services">
+              <summary>
+                <span class="faq-num">05</span>
+                <span class="faq-q">
+                  How does Konsalta tailor its work to each organisation?
+                </span>
+                <span class="faq-tag">Model</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  We shape our approach around each organisation’s mandate and
+                  needs. Our agile, network-driven model brings together the
+                  relevant core team members and specialist expertise for the
+                  work.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" data-category="engage">
+              <summary>
+                <span class="faq-num">06</span>
+                <span class="faq-q">
+                  How can I discuss a project with Konsalta?
+                </span>
+                <span class="faq-tag">Engage</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Use the <a href="contactUs.html">Contact Us</a> page to share
+                  your enquiry and the support you are looking for. Our team
+                  typically responds within two business days to discuss
+                  appropriate next steps.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item" data-category="engage">
+              <summary>
+                <span class="faq-num">07</span>
+                <span class="faq-q">
+                  How can a consultant express interest in joining the network?
+                </span>
+                <span class="faq-tag">Network</span>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Complete our online
+                  <a href="consultant-onboarding.html">Consultant Onboarding</a>
+                  application to share your background, areas of expertise,
+                  geographic experience, and CV with the Konsalta team.
+                </p>
+              </div>
+            </details>
           </div>
-        </details>
-      </section>
+
+          <p class="faq-empty" id="faqEmpty" hidden>
+            No matching questions found. Try clearing your search or
+            <a href="contactUs.html">contact us directly</a>.
+          </p>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer" id="contact">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="footer-logo">
-            <span class="logo-dot">
-              <img src="public/Logo-4.png" alt="Konsalta" />
-            </span>
-          </div>
-          <p>
-           Turning Knowledge, Into Impact
-          </p>
+      <div class="wrap foot-top">
+        <div class="foot-brand">
+          <img src="public/Logo-4.png" alt="Konsalta" />
+          <p>Turning Knowledge, Into Impact.</p>
+          <ul class="social">
+            <li>
+              <a
+                href="https://www.linkedin.com/company/konsalta-hub-africa/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M4 9h4v11H4zM6 3.500a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400zM10 9h3.800v1.600c.600-1.100 2-1.900 3.700-1.900 3.400 0 4.500 2.200 4.500 5.400V20h-4v-5.200c0-1.400-.4-2.300-1.700-2.300-1.400 0-2.300 1-2.300 2.500V20h-4z"
+                  /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/?text=Hello%20Konsalta%2C%20I%20would%20like%20to%20start%20a%20conversation."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12.04 2a9.9 9.9 0 0 0-8.45 15.08L2 22l5.07-1.33A9.99 9.99 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.01.79.8-2.93-.19-.3A8.11 8.11 0 1 1 12.04 20.1Zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"
+                  /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="mailto:engage@konsaltahub.org" aria-label="Email"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m4 7 8 6 8-6" /></svg
+              ></a>
+            </li>
+          </ul>
         </div>
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h4>Services</h4>
-            <a href="services.html#research">Research &amp; Evaluation</a>
-            <a href="services.html#strategy">Strategy &amp; Advisory</a>
-            <!-- <a href="services.html#insights">Market Intelligence</a> -->
-            <a href="services.html#policy">Policy &amp; Systems</a>
-          </div>
-          <div class="footer-col">
-            <h4>Company</h4>
-            <a href="aboutUs.html">About Konsalta</a>
-            <a href="whyUs.html">Why Choose Us</a>
-            <a href="contactUs.html">Contact Us</a>
-            <a href="faq.html">FAQs</a>
-          </div>
-        </div>
+        <nav class="foot-col" aria-label="Company">
+          <h4>Company</h4>
+          <a href="aboutUs.html">About Konsalta</a>
+          <a href="whyUs.html">Why Choose us</a>
+          <a href="contactUs.html">Contact Us</a>
+          <a href="faq.html">FAQs</a>
+        </nav>
+        <nav class="foot-col" aria-label="Governance">
+          <h4>Governance</h4>
+          <a href="governance.html#ethics">Ethics &amp; Integrity</a>
+          <a href="governance.html#privacy">Privacy Policy</a>
+          <a href="governance.html#terms">Terms of Engagement</a>
+        </nav>
       </div>
-      <div class="footer-bottom">
+      <p class="foot-word" aria-hidden="true">Konsalta</p>
+      <div class="wrap foot-bottom">
         <span>© 2026 Konsalta. All rights reserved.</span>
-        <span>Developed by Momentum Labs CLG.</span>
-        <span>Better Decisions. Greater Impact.</span>
+        <span class="foot-credit">Developed by Momentum Labs CLG.</span>
+        <button class="to-top" type="button" aria-label="Back to top">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </svg>
+        </button>
       </div>
     </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("faqSearch");
+        const filterButtons = document.querySelectorAll(".faq-filter");
+        const items = [...document.querySelectorAll(".faq-item")];
+        const countEl = document.getElementById("faqCount");
+        const emptyEl = document.getElementById("faqEmpty");
+        const toggleAllBtn = document.getElementById("faqToggleAll");
+
+        let activeFilter = "all";
+
+        const updateVisible = () => {
+          const query = (searchInput?.value || "").trim().toLowerCase();
+          let visibleCount = 0;
+
+          items.forEach((item) => {
+            const matchesCategory =
+              activeFilter === "all" || item.dataset.category === activeFilter;
+            const matchesQuery =
+              !query || item.textContent.toLowerCase().includes(query);
+            const show = matchesCategory && matchesQuery;
+            item.hidden = !show;
+            if (show) visibleCount += 1;
+          });
+
+          if (countEl) {
+            countEl.textContent = `${visibleCount} question${visibleCount === 1 ? "" : "s"}`;
+          }
+          if (emptyEl) {
+            emptyEl.hidden = visibleCount > 0;
+          }
+          syncToggleAllLabel();
+        };
+
+        const syncToggleAllLabel = () => {
+          if (!toggleAllBtn) return;
+          const visible = items.filter((item) => !item.hidden);
+          const allOpen = visible.length > 0 && visible.every((item) => item.open);
+          toggleAllBtn.textContent = allOpen ? "Collapse all" : "Expand all";
+        };
+
+        searchInput?.addEventListener("input", updateVisible);
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.dataset.filter || "all";
+            filterButtons.forEach((b) =>
+              b.classList.toggle("is-active", b === btn),
+            );
+            updateVisible();
+          });
+        });
+
+        toggleAllBtn?.addEventListener("click", () => {
+          const visible = items.filter((item) => !item.hidden);
+          const shouldOpen = !visible.every((item) => item.open);
+          visible.forEach((item) => {
+            item.open = shouldOpen;
+          });
+          syncToggleAllLabel();
+        });
+
+        items.forEach((item) => {
+          item.addEventListener("toggle", syncToggleAllLabel);
+        });
+
+        syncToggleAllLabel();
+      });
+    </script>
   </body>
 </html>
