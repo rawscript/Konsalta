@@ -35,9 +35,8 @@ directory as its root directory:
 
 This app reads `PORT` from the environment and falls back to `3000` when it is
 unset. Render normally provides its own `PORT` (currently `10000`) and routes
-web traffic to that port. You usually should **not** override it. If you
-specifically need port `3000` on Render, set the Web Service environment
-variable `PORT` to `3000`; the server binds to `0.0.0.0` so Render can reach it.
+web traffic to that port. Set `HOST=0.0.0.0` for Render, because the VPS default
+is intentionally loopback-only. You usually should **not** override `PORT`.
 For local use, leave `PORT` unset or set it to `3000`.
 
 The app uses the built-in `node:sqlite` module, which requires Node.js 22.5 or
@@ -52,6 +51,7 @@ your verified custom domain):
 
 ```text
 NODE_ENV=production
+HOST=0.0.0.0
 PUBLIC_SITE_URL=https://YOUR-SERVICE.onrender.com
 TRUST_PROXY_HOPS=1
 NEWSLETTER_ADMIN_USER=your-private-admin-name
@@ -84,6 +84,11 @@ until confirmation and unsubscribe flows have been tested end-to-end.
 
 ## Configuration
 
+Runtime configuration is centralized in `dashboard/config.js`. It loads the
+private environment at process start, validates production-only requirements
+before the server listens, and selects the listener host and port. It contains
+no credentials; keep all secret values in the server-only environment file.
+
 Copy `.env.example` to `.env`, set `NEWSLETTER_ADMIN_USER` to a private
 username, and set `NEWSLETTER_ADMIN_PASSWORD` to a unique password of at least
 16 characters that does not start with `replace-`. Set `SMTP_PASSWORD` to the
@@ -101,6 +106,7 @@ not configure a login by itself. After changing `.env`, restart `npm start`.
 | Variable | Purpose |
 | --- | --- |
 | `PORT` | HTTP port; defaults to `3000` locally. Hosting platforms such as Render provide their own value unless explicitly overridden. |
+| `HOST` | Network interface to bind. Defaults to `127.0.0.1` for the Nginx VPS deployment; set `0.0.0.0` only when a platform such as Render requires it. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` | SMTP connection settings. |
 | `SMTP_USER`, `SMTP_PASSWORD` | SMTP authentication. The password is required and must be set outside source control. |
 | `SMTP_FROM` | Optional authenticated sender address; defaults to `SMTP_USER`. |
@@ -110,8 +116,8 @@ not configure a login by itself. After changing `.env`, restart `npm start`.
 | `TRUST_PROXY_HOPS` | Number of trusted reverse proxies in front of the app. Set only to the actual count when deployed behind a proxy. |
 | `PUBLIC_SITE_URL` | Public site origin used for newsletter confirmation and unsubscribe links. Use the canonical HTTPS origin. |
 | `NEWSLETTER_ADMIN_USER`, `NEWSLETTER_ADMIN_PASSWORD` | Credentials for the password-protected admin page. Use a private username, a unique password of at least 16 characters, and HTTPS. |
-| `NEWSLETTER_DB_PATH` | Newsletter data file. Defaults to `api/data/newsletter.json`; keep it on persistent storage and do not expose it through a separate static host. |
-| `INSIGHTS_CONTENT_PATH` | Insights page content file. Defaults to `api/data/insights-content.json`; keep it on persistent storage with the newsletter data. |
+| `NEWSLETTER_DB_PATH` | Newsletter data file. Defaults to `dashboard/data/newsletter.sqlite` only outside production; production requires a persistent path outside the website tree. |
+| `INSIGHTS_CONTENT_PATH` | Insights page content file. Defaults to `dashboard/data/insights-content.sqlite` only outside production; production requires a persistent path outside the website tree. |
 
 SMTP credentials must be stored as deployment secrets and never committed to
 source control. Rotate credentials that have appeared in source files or shared
@@ -188,8 +194,9 @@ node --version
 npm --version
 ```
 
-Use Node.js 18 or newer (Node 22 LTS is recommended). The app needs outbound
-network access to your SMTP server.
+Use Node.js 22.5 or newer and lower than Node 25 (Node 22 LTS is recommended).
+The app uses the built-in `node:sqlite` module and needs outbound network access
+to your SMTP server.
 
 ### 3. Create a service account and deploy the files
 
@@ -199,12 +206,12 @@ Clone the repository to a stable location, then install the API dependencies:
 sudo adduser --system --group --home /var/lib/konsalta konsalta
 sudo git clone YOUR_REPOSITORY_URL /opt/konsalta
 sudo chown -R konsalta:konsalta /opt/konsalta
-sudo -u konsalta npm ci --omit=dev --prefix /opt/konsalta/api
+sudo -u konsalta npm ci --omit=dev --prefix /opt/konsalta/dashboard
 ```
 
 If `/opt/konsalta` already exists, update it with your normal deployment
 procedure rather than cloning over the existing files. The Express app serves
-the site files from the parent directory of `api`.
+the site files from the parent directory of `dashboard`.
 
 ### 4. Set up persistent data and private configuration
 
@@ -216,7 +223,7 @@ example:
 sudo install -d -o konsalta -g konsalta -m 700 /var/lib/konsalta
 sudo install -d -o root -g konsalta -m 750 /etc/konsalta
 sudo install -o root -g konsalta -m 640 \
-  /opt/konsalta/api/.env.example /etc/konsalta/konsalta.env
+  /opt/konsalta/dashboard/.env.example /etc/konsalta/konsalta.env
 sudoedit /etc/konsalta/konsalta.env
 ```
 
@@ -267,9 +274,9 @@ After=network.target
 Type=simple
 User=konsalta
 Group=konsalta
-WorkingDirectory=/opt/konsalta/api
+WorkingDirectory=/opt/konsalta/dashboard
 EnvironmentFile=/etc/konsalta/konsalta.env
-ExecStart=/usr/bin/node /opt/konsalta/api/server.js
+ExecStart=/usr/bin/node /opt/konsalta/dashboard/server.js
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
@@ -372,10 +379,10 @@ generic static servers do not enforce authentication. `robots.txt` and
 
 ### 7. Test subscription and SMTP delivery
 
-First run the automated tests from the API directory:
+First run the automated tests from the dashboard directory:
 
 ```sh
-cd /opt/konsalta/api
+cd /opt/konsalta/dashboard
 npm test
 ```
 
@@ -430,32 +437,33 @@ display them.
 
 ### 9. Back up, update, and restore
 
-Back up `/var/lib/konsalta/newsletter.json` and
-`/var/lib/konsalta/insights-content.json` securely and regularly. The newsletter
-file contains subscriber addresses, consent records, campaign drafts, and
-delivery status; the Insights file contains the published page cards. Restrict
-backups just like the original files and store a copy off the VPS.
+Back up `/var/lib/konsalta/newsletter.sqlite*` and
+`/var/lib/konsalta/insights-content.sqlite*` securely and regularly. The main
+database and its `-wal`/`-shm` companions must be copied together while the
+service is stopped, or with a SQLite-aware backup tool. The newsletter database
+contains subscriber addresses, consent records, campaign drafts, and delivery
+status; the Insights database contains the published page cards. Restrict
+backups just like the originals and store a copy off the VPS.
 
 To deploy an update, back up the data file, update the application files, install
 locked dependencies, then restart and inspect the service:
 
 ```sh
-if sudo test -f /var/lib/konsalta/newsletter.json; then
-  sudo cp /var/lib/konsalta/newsletter.json \
-    /var/lib/konsalta/newsletter.json.backup
-  sudo chown konsalta:konsalta /var/lib/konsalta/newsletter.json.backup
-  sudo chmod 600 /var/lib/konsalta/newsletter.json.backup
-fi
-sudo -u konsalta npm ci --omit=dev --prefix /opt/konsalta/api
+sudo systemctl stop konsalta
+sudo install -d -o konsalta -g konsalta -m 700 /var/lib/konsalta/backups
+sudo cp -a /var/lib/konsalta/newsletter.sqlite* /var/lib/konsalta/backups/
+sudo cp -a /var/lib/konsalta/insights-content.sqlite* /var/lib/konsalta/backups/
+sudo -u konsalta npm ci --omit=dev --prefix /opt/konsalta/dashboard
 sudo systemctl restart konsalta
 sudo systemctl status konsalta
 ```
 
-Restore by stopping the service, copying a known-good backup to
-`/var/lib/konsalta/newsletter.json`, setting owner `konsalta:konsalta` and mode
-`600`, then starting the service again. Never put backups in the website tree.
+Restore by stopping the service, copying all of a known-good database set
+(`.sqlite`, `-wal`, and `-shm`) to `/var/lib/konsalta`, setting owner
+`konsalta:konsalta` and mode `600`, then starting the service again. Never put
+backups in the website tree.
 
-This JSON store is for a small list on one Node.js instance. Do not start
+This SQLite store is for a small list on one Node.js instance. Do not start
 multiple app instances with the same data file. For a larger audience, use a
 shared database and a dedicated email delivery service with SPF, DKIM, and DMARC
 configured. Direct SMTP still requires the VPS provider to allow outbound

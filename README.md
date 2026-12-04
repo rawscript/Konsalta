@@ -10,7 +10,7 @@ consultant onboarding, and a small self-hosted newsletter workflow.
 ## Run locally
 
 ```sh
-cd api
+cd dashboard
 npm ci
 npm start
 ```
@@ -27,7 +27,7 @@ setting also excludes the entire `api/` directory. Do not use
 root: generic static servers do not enforce the application's admin
 authentication and may expose application files.
 
-Run the automated checks with `cd api && npm test`. Tests use a fake email
+Run the automated checks with `cd dashboard && npm test`. Tests use a fake email
 sender and temporary newsletter storage, so no SMTP credentials or `.env` file
 are required to test the application logic.
 
@@ -35,7 +35,7 @@ are required to test the application logic.
 
 For the complete Ubuntu VPS guide—including DNS, Node.js, private environment
 configuration, systemd, Nginx, HTTPS, SMTP verification, backups, and updates—
-see [api/README.md](api/README.md).
+see [dashboard/README.md](dashboard/README.md).
 
 ### Deployment handoff: keep the admin behind the application
 
@@ -62,7 +62,7 @@ repository's `.env.example` contains placeholders, not working credentials.
 For local static preview, `python dev_preview.py` and VS Code Live Server are
 configured to hide the admin and API paths. Generic static servers such as
 `python -m http.server` do not enforce the application's access gate. Do not
-use them to serve this repository, and do not copy `api/admin.html` into a
+use them to serve this repository, and do not copy `dashboard/admin.html` into a
 public static hosting directory.
 
 The admin page supports Insights content and newsletter management. Newsletter
@@ -74,10 +74,10 @@ to the repository.
 
 ### Render deployment note
 
-Use a Render **Web Service** with root directory `api`, build command `npm ci`,
+Use a Render **Web Service** with root directory `dashboard`, build command `npm ci`,
 and start command `npm start`. The server defaults to port `3000` locally, but
 Render supplies `PORT` (typically `10000`) and the app uses that value unless
 you explicitly override it. The current app also requires Node `>=22.5.0
 <25.0.0` for its built-in SQLite module. See the [Render deployment
-instructions](api/README.md#deploying-on-render) for required environment
+instructions](dashboard/README.md#deploying-on-render) for required environment
 variables, persistent disk setup, and checks for admin and newsletter email.

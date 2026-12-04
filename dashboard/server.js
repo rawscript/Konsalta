@@ -9,8 +9,7 @@ const cors = require("cors");
 const multer = require("multer");
 const nodemailer = require("nodemailer");
 const { rateLimit } = require("express-rate-limit");
-
-require("dotenv").config({ path: path.join(__dirname, ".env") });
+const { getListenerConfiguration, validateProductionConfiguration } = require("./config");
 
 const SITE_ROOT = path.resolve(__dirname, "..");
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -1821,19 +1820,17 @@ function createApp(options = {}) {
   return app;
 }
 
-const app = createApp();
+let app;
 
 if (require.main === module) {
-  const port = Number(process.env.PORT || 3000);
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error("PORT must be a valid port number.");
-  }
-  app.listen(port, "0.0.0.0", () => {
-    console.log(`Konsalta website and API listening on port ${port}.`);
-    if (!process.env.SMTP_PASSWORD) {
-      console.warn("SMTP_PASSWORD is not configured; form emails will be unavailable.");
-    }
+  validateProductionConfiguration(process.env, SITE_ROOT);
+  app = createApp();
+  const { host, port } = getListenerConfiguration(process.env);
+  app.listen(port, host, () => {
+    console.log(`Konsalta website and API listening on ${host}:${port}.`);
   });
+} else {
+  app = createApp();
 }
 
 module.exports = { app, createApp };
