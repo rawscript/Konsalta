@@ -180,6 +180,8 @@
   const consent = form.querySelector('input[name="consent"]');
   const button = form.querySelector("button");
   const note = form.querySelector(".signup-note");
+  const invalidApiResponseMessage =
+    "Newsletter signup is temporarily unavailable because the server returned a webpage instead of a service response. Please try again later or contact the site administrator; the newsletter API route may need to be configured by the host.";
   const say = (msg, cls) => {
     note.textContent = msg;
     note.className = "signup-note " + (cls || "");
@@ -205,8 +207,22 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, consent: consent.checked }),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Request failed.");
+      const contentType = response.headers.get("content-type") || "";
+      if (!/\bjson\b/i.test(contentType)) {
+        throw new Error(invalidApiResponseMessage);
+      }
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error(invalidApiResponseMessage);
+      }
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Newsletter signup could not be completed.",
+        );
+      }
       form.reset();
       say(result.message, "is-ok");
     } catch (error) {

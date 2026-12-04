@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const vm = require("node:vm");
 const { after, before, test } = require("node:test");
 const { createApp } = require("../server");
 
@@ -28,6 +29,7 @@ function createTestApp(options = {}) {
     ...options,
     environment: {
       NEWSLETTER_DB_PATH: path.join(directory, "newsletter.json"),
+      INSIGHTS_CONTENT_PATH: path.join(directory, "insights-content.json"),
       ...(options.environment || {}),
     },
   });
@@ -94,6 +96,60 @@ test("serves the website root and does not expose API source files", async () =>
   assert.equal(adminFile.status, 404);
   assert.equal(adminFile.headers.get("x-robots-tag"), "noindex, nofollow");
   assert.match(await adminFile.text(), /We can’t find that page/);
+});
+
+test("shows a deployment-oriented message when signup receives HTML", async () => {
+  const source = fs.readFileSync(
+    path.join(__dirname, "../../scripts/insights.js"),
+    "utf8",
+  );
+  const listeners = {};
+  const note = { textContent: "", className: "" };
+  const input = { value: "reader@example.com", focus() {} };
+  const consent = { checked: true, focus() {} };
+  const button = { disabled: false };
+  const controls = {
+    input,
+    'input[name="consent"]': consent,
+    button,
+    ".signup-note": note,
+  };
+  const form = {
+    addEventListener(name, callback) {
+      listeners[name] = callback;
+    },
+    querySelector(selector) {
+      return controls[selector];
+    },
+    reset() {},
+  };
+  const document = {
+    querySelector(selector) {
+      return selector === ".signup" ? form : null;
+    },
+  };
+  const fetch = async () => ({
+    ok: false,
+    headers: { get: () => "text/html; charset=utf-8" },
+    json: async () => {
+      throw new SyntaxError("Unexpected token '<'");
+    },
+  });
+
+  vm.runInNewContext(source, { document, window: {}, fetch });
+  await listeners.submit({ preventDefault() {} });
+
+  assert.match(
+    note.textContent,
+    /returned a webpage instead of a service response/i,
+  );
+  assert.match(
+    note.textContent,
+    /API route may need to be configured by the host/i,
+  );
+  assert.doesNotMatch(note.textContent, /Unexpected token/);
+  assert.equal(note.className, "signup-note is-err");
+  assert.equal(button.disabled, false);
 });
 
 test("protects Insights editing and persists validated public content", async () => {
