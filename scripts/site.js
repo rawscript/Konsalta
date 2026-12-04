@@ -112,7 +112,7 @@
       0.6,
     )
     .from(
-      ".pic, .why-photo, .teaser",
+      ".pic, .why-photo, .teaser, .insight-visual",
       {
         opacity: 0,
         scale: 0.88,
@@ -122,6 +122,14 @@
       },
       0.3,
     );
+
+  if ($(".insight-brief")) {
+    tl.from(
+      ".insight-brief",
+      { opacity: 0, y: 20, duration: 0.75, ease: "power3.out" },
+      0.55,
+    );
+  }
 
   if (window.ScrollTrigger && wide.matches) {
     $$("[data-speed]").forEach((p) =>
