@@ -88,6 +88,9 @@ Runtime configuration is centralized in `dashboard/config.js`. It loads the
 private environment at process start, validates production-only requirements
 before the server listens, and selects the listener host and port. It contains
 no credentials; keep all secret values in the server-only environment file.
+It accepts process-manager environment variables first, then `dashboard/.env`,
+then a repository-root `.env` as a local-development fallback. Existing values
+are never overwritten and credentials are never logged.
 
 Copy `.env.example` to `.env`, set `NEWSLETTER_ADMIN_USER` to a private
 username, and set `NEWSLETTER_ADMIN_PASSWORD` to a unique password of at least

@@ -1,8 +1,10 @@
 "use strict";
 
 const path = require("node:path");
+const dotenv = require("dotenv");
 
-require("dotenv").config({ path: path.join(__dirname, ".env") });
+dotenv.config({ path: path.join(__dirname, ".env") });
+dotenv.config({ path: path.resolve(__dirname, "..", ".env") });
 
 const requiredProductionSettings = [
   "PUBLIC_SITE_URL",
