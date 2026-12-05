@@ -107,7 +107,14 @@ test("shows a deployment-oriented message when signup receives HTML", async () =
   const note = { textContent: "", className: "" };
   const input = { value: "reader@example.com", focus() {} };
   const consent = { checked: true, focus() {} };
-  const button = { disabled: false };
+  const buttonLabel = { textContent: "Subscribe" };
+  const button = {
+    disabled: false,
+    classList: { add() {}, remove() {} },
+    querySelector() {
+      return buttonLabel;
+    },
+  };
   const controls = {
     input,
     'input[name="consent"]': consent,
@@ -446,6 +453,18 @@ test("protects campaign tools, sends individual emails, and honors unsubscribe l
     protectedPage.headers.get("www-authenticate"),
     'Basic realm="Konsalta site admin"',
   );
+  assert.match(protectedPage.headers.get("content-type"), /text\/html/);
+  assert.equal(protectedPage.headers.get("x-robots-tag"), "noindex, nofollow");
+  assert.match(await protectedPage.text(), /Access was not granted/);
+
+  const unauthorizedApi = await fetch(
+    `${baseUrl}/api/newsletter/admin/campaigns`,
+  );
+  assert.equal(unauthorizedApi.status, 401);
+  const unauthorizedApiMessage = await unauthorizedApi.text();
+  assert.equal(unauthorizedApiMessage, "Authentication required.");
+  assert.doesNotMatch(unauthorizedApiMessage, /Access was not granted/);
+
   const adminPage = await fetch(`${baseUrl}/admin`, {
     headers: { Authorization: authorization },
   });

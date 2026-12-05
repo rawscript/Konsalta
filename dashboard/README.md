@@ -103,8 +103,10 @@ private and never commit it. The server defaults to
 The browser's built-in login prompt appears only after valid admin credentials
 have been configured and you open `/admin`. If credentials are missing or still
 placeholders, the server returns `503 Site administration is not configured`
-instead of prompting. The committed `.env.example` is only a template; it does
-not configure a login by itself. After changing `.env`, restart `npm start`.
+instead of prompting. If sign-in is cancelled or the credentials are rejected,
+the `/admin` page shows a Konsalta-styled access error page. The committed
+`.env.example` is only a template; it does not configure a login by itself.
+After changing `.env`, restart `npm start`.
 
 | Variable | Purpose |
 | --- | --- |

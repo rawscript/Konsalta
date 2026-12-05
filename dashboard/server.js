@@ -1097,6 +1097,21 @@ function safeEqual(left, right) {
 }
 
 function requireSiteAdmin(environment) {
+  const rejectAuthentication = (request, response) => {
+    response.set("WWW-Authenticate", 'Basic realm="Konsalta site admin"');
+    response.status(401);
+    if (request.path === "/admin") {
+      response
+        .set({
+          "Cache-Control": "no-store, no-cache, must-revalidate, private",
+          "X-Robots-Tag": "noindex, nofollow",
+        })
+        .sendFile(path.join(SITE_ROOT, "401.html"));
+      return;
+    }
+    response.send("Authentication required.");
+  };
+
   return (request, response, next) => {
     const configuredPassword = environment.NEWSLETTER_ADMIN_PASSWORD;
     const expectedUsername = environment.NEWSLETTER_ADMIN_USER;
@@ -1118,8 +1133,7 @@ function requireSiteAdmin(environment) {
     const authorization = request.get("authorization") || "";
     const match = authorization.match(/^Basic\s+([A-Za-z0-9+/]+=*)$/i);
     if (!match) {
-      response.set("WWW-Authenticate", 'Basic realm="Konsalta site admin"');
-      response.status(401).send("Authentication required.");
+      rejectAuthentication(request, response);
       return;
     }
 
@@ -1131,8 +1145,7 @@ function requireSiteAdmin(environment) {
       !safeEqual(username, expectedUsername) ||
       !safeEqual(password, configuredPassword)
     ) {
-      response.set("WWW-Authenticate", 'Basic realm="Konsalta site admin"');
-      response.status(401).send("Authentication required.");
+      rejectAuthentication(request, response);
       return;
     }
     if (request.method !== "GET" && request.method !== "HEAD") {
