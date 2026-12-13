@@ -194,20 +194,6 @@
   color: var(--ink);
 }
 
-[data-theme="dark"] .logo-home-cue {
-  border-color: var(--line);
-  background: var(--bg-2);
-  color: var(--ink-soft);
-}
-
-[data-theme="dark"] .site-header .logo:hover .logo-home-cue,
-[data-theme="dark"] .site-header .logo:focus-visible .logo-home-cue,
-[data-theme="dark"] .site-header .logo.is-current-page .logo-home-cue {
-  border-color: var(--orange);
-  background: var(--bg-card);
-  color: var(--orange-light);
-}
-
 @media (max-width: 850px) {
   [data-theme="dark"] .site-header .header-nav {
     background-color: var(--bg-card);

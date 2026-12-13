@@ -7,7 +7,7 @@
 const FOOTER_CONFIG = {
   logoSrc: "public/Logo-4.png",
   logoAlt: "Konsalta",
-  tagline: "Turning Knowledge, Into Impact.",
+  tagline: "Turning Knowlwdge Into Impact.",
   social: [
     {
       label: "LinkedIn",
@@ -34,7 +34,7 @@ const FOOTER_CONFIG = {
       links: [
         { label: "Home", href: "index.html" },
         { label: "About Konsalta", href: "aboutUs.html" },
-        { label: "Why Choose us", href: "whyUs.html" },
+        { label: "Why Konsalta", href: "whyUs.html" },
         { label: "Our Insights", href: "insights.html" },
         { label: "Contact Us", href: "contactUs.html" },
         { label: "FAQs", href: "faq.html" },

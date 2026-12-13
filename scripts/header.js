@@ -6,7 +6,6 @@
  */
 const HEADER_NAV_CONFIG = {
   homeHref: "index.html",
-  homeCueLabel: "Home",
   links: [
     { href: "index.html", words: ["Home"], className: "mobile-nav-home" },
     { href: "aboutUs.html", words: ["About", "Konsalta"] },
@@ -17,7 +16,7 @@ const HEADER_NAV_CONFIG = {
   ],
   cta: {
     href: "consultant-onboarding.html",
-    label: "Apply to join Our Network",
+    label: "Join Our Network",
     mobileWords: ["Apply to join", "Our Network"],
   },
   extraPageTitles: {
@@ -68,16 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
     homeLink.setAttribute("aria-label", "Konsalta — Go to Home");
     homeLink.title = "Go to Home";
 
-    if (!homeLink.querySelector(".logo-home-cue")) {
-      const cue = document.createElement("span");
-      cue.className = "logo-home-cue";
-      cue.setAttribute("aria-hidden", "true");
-      cue.innerHTML = `<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span class="logo-home-text">${HEADER_NAV_CONFIG.homeCueLabel}</span>`;
-      homeLink.append(cue);
-    }
-
     const isHome = matchesCurrentPage(homeLink.href);
-    homeLink.classList.toggle("is-current-page", isHome);
     if (isHome) {
       homeLink.setAttribute("aria-current", "page");
     } else {
@@ -174,7 +164,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  window
-    .matchMedia("(min-width: 851px)")
-    .addEventListener("change", closeMenu);
+  window.matchMedia("(min-width: 851px)").addEventListener("change", closeMenu);
 });

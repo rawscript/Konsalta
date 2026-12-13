@@ -266,49 +266,6 @@ h2 {
   max-width: clamp(128px, 13vw, 176px);
   object-fit: contain;
 }
-.logo-home-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  background: var(--bg-card);
-  color: var(--ink-soft);
-  font: 700 0.6875rem/1 var(--font);
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  transition:
-    color 0.2s,
-    border-color 0.2s,
-    background-color 0.2s,
-    transform 0.2s var(--ease);
-}
-.logo-home-cue svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex-shrink: 0;
-}
-.logo-home-text {
-  display: none;
-}
-.site-header .logo:hover .logo-home-cue,
-.site-header .logo:focus-visible .logo-home-cue {
-  border-color: var(--orange-tint);
-  background: var(--orange-soft);
-  color: var(--orange-deep);
-  transform: translateY(-1px);
-}
-.site-header .logo.is-current-page .logo-home-cue {
-  border-color: var(--orange);
-  background: var(--orange-soft);
-  color: var(--orange-deep);
-}
 .header-nav {
   display: flex;
   flex: 1 1 auto;
@@ -384,12 +341,6 @@ h2 {
     gap: 10px;
     padding: 12px var(--pad);
   }
-  .logo-home-cue {
-    padding: 4px 8px 4px 7px;
-  }
-  .logo-home-text {
-    display: inline;
-  }
   .header-nav {
     display: none;
     position: absolute;
@@ -464,14 +415,6 @@ h2 {
     stroke-linecap: round;
   }
   .site-header .header-btn {
-    display: none;
-  }
-}
-@media (max-width: 320px) {
-  .logo-home-cue {
-    padding: 5px;
-  }
-  .logo-home-text {
     display: none;
   }
 }
@@ -611,6 +554,9 @@ h2 {
   background: linear-gradient(var(--orange), var(--orange)) 0 96%/100% 0.12em
     no-repeat;
 }
+#services-preview h2 {
+  background: none;
+}
 .svc-item h3 {
   font: inherit;
   letter-spacing: 0;
@@ -703,18 +649,6 @@ h2 {
   max-width: 52ch;
   font-size: var(--fs-md);
   color: rgba(255, 255, 255, 0.9);
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chips li {
-  padding: 6px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.08);
-  font: 600 var(--fs-sm) var(--font);
 }
 .more {
   align-self: flex-start;

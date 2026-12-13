@@ -112,7 +112,7 @@
       0.6,
     )
     .from(
-      ".pic, .why-photo, .teaser, .insight-visual",
+      ".pic, .why-photo, .teaser, .insight-visual, .services-hero-card",
       {
         opacity: 0,
         scale: 0.88,
@@ -128,6 +128,21 @@
       ".insight-brief",
       { opacity: 0, y: 20, duration: 0.75, ease: "power3.out" },
       0.55,
+    );
+  }
+
+  if ($$(".services-pillars-motif span").length) {
+    tl.from(
+      ".services-pillars-motif span",
+      {
+        opacity: 0,
+        scaleX: 0,
+        transformOrigin: "left center",
+        duration: 0.45,
+        stagger: 0.04,
+        ease: "power2.out",
+      },
+      0.6,
     );
   }
 
