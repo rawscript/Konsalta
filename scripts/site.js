@@ -112,7 +112,7 @@
       0.6,
     )
     .from(
-      ".pic, .why-photo, .teaser, .insight-visual, .services-hero-card",
+      ".home-hero__image, .why-photo, .teaser, .insight-visual, .services-hero-card",
       {
         opacity: 0,
         scale: 0.88,

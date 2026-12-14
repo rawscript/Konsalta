@@ -443,6 +443,67 @@ h2 {
   min-height: calc(100svh - 72px);
   padding-block: clamp(24px, 5vw, 64px);
 }
+.hero.home-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100svh - 72px);
+  margin: 0;
+  padding-block: clamp(56px, 8vw, 104px);
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 26, 50, 0.92) 0%,
+      rgba(6, 26, 50, 0.78) 42%,
+      rgba(6, 26, 50, 0.38) 100%
+    ),
+    linear-gradient(0deg, rgba(6, 26, 50, 0.24), transparent 58%);
+}
+.home-hero__image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+.home-hero__content {
+  position: relative;
+  z-index: 2;
+}
+.home-hero .hero-text {
+  max-width: 760px;
+}
+.home-hero .t-navy {
+  color: #fff;
+}
+.home-hero .hero-desc {
+  color: rgba(255, 255, 255, 0.9);
+}
+.home-hero .badge {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.home-hero .btn--ghost {
+  color: #fff;
+  border-color: #fff;
+}
+.home-hero .btn--ghost:hover {
+  background: #fff;
+  color: var(--navy-deep);
+}
 .hero h1 {
   font-size: clamp(2.4rem, 5vw, 4.6rem);
   margin: 20px 0 24px;
@@ -472,18 +533,6 @@ h2 {
   flex-wrap: wrap;
   gap: 14px;
 }
-.mosaic {
-  position: relative;
-  height: clamp(420px, 72vh, 680px);
-}
-.pic {
-  box-shadow: var(--shadow-lg);
-  border-radius: var(--r-2xl);
-  margin: 0;
-  width: 100%;
-  height: 100%;
-}
-
 /* ---- quote ---- */
 .quote {
   padding-block: clamp(72px, 10vw, 140px);
@@ -988,9 +1037,6 @@ h2 {
   .hero {
     grid-template-columns: 1fr;
     min-height: 0;
-  }
-  .mosaic {
-    height: clamp(360px, 90vw, 520px);
   }
 }
 @media (max-width: 480px) {
