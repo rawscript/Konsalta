@@ -1,6 +1,6 @@
 /* why-index.css — Why Choose Us page only. Shared structure comes from site.css. */
 
-/* ---- hero: shaped photo mosaic + logo-mark shapes ---- */
+/* ---- hero: shaped photo + logo-mark shapes ---- */
 .why-hero {
   position: relative;
   isolation: isolate;
@@ -20,18 +20,6 @@
   position: relative;
   height: clamp(390px, 42vw, 560px);
   min-height: 390px;
-}
-.why-mosaic::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: 36%;
-  top: 30%;
-  width: 34%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--orange);
-  animation: why-drift 9s ease-in-out infinite alternate;
 }
 .why-photo {
   position: absolute;
@@ -58,34 +46,11 @@
   filter: saturate(0.8) contrast(1.02);
 }
 .why-photo--a {
-  width: 58%;
-  height: 68%;
-  left: 0;
-  top: 4%;
-  border-radius: var(--r-2xl) var(--r-2xl) var(--r-2xl) 0;
-}
-.why-photo--b {
-  width: 44%;
-  height: 42%;
-  right: 0;
-  top: 0;
-  border-radius: 50%;
-}
-.why-photo--c {
-  width: 44%;
-  height: 46%;
-  right: 4%;
-  bottom: 0;
-  clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
-  box-shadow: none;
-}
-.why-photo--d {
-  width: 36%;
-  height: 29%;
-  left: 8%;
-  bottom: 2%;
-  border: 8px solid var(--bg);
-  border-radius: var(--r-xl);
+  width: 82%;
+  height: 84%;
+  left: 9%;
+  top: 8%;
+  border-radius: 28%;
 }
 @keyframes why-drift {
   from {
@@ -167,7 +132,7 @@
 }
 .why-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 24px);
 }
 .why-card {
@@ -175,21 +140,13 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 10px;
-  grid-column: span 2;
+  grid-column: span 1;
   min-height: 300px;
   padding: clamp(24px, 3vw, 38px);
   border-radius: var(--r-2xl);
   transition:
     translate 0.35s var(--ease),
     box-shadow 0.35s;
-}
-.why-card:nth-child(1) {
-  grid-column: span 4;
-  min-height: 380px;
-}
-.why-card:nth-child(6) {
-  grid-column: span 6;
-  min-height: 260px;
 }
 .why-card:hover {
   translate: 0 -8px;
@@ -254,18 +211,9 @@
   .why-mosaic {
     height: clamp(340px, 78vw, 480px);
   }
-  .why-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .why-card,
-  .why-card:nth-child(1),
-  .why-card:nth-child(6) {
+  .why-card {
     grid-column: span 1;
     min-height: 280px;
-  }
-  .why-card:nth-child(1),
-  .why-card:nth-child(6) {
-    grid-column: span 2;
   }
 }
 @media (max-width: 600px) {
@@ -275,9 +223,7 @@
   .why-grid {
     grid-template-columns: 1fr;
   }
-  .why-card,
-  .why-card:nth-child(1),
-  .why-card:nth-child(6) {
+  .why-card {
     grid-column: span 1;
     min-height: 240px;
   }
@@ -328,9 +274,6 @@
 }
 .why-shape {
   background: rgba(255, 255, 255, 0.07);
-}
-.why-photo--d {
-  border-color: var(--navy-mid);
 }
 .why-values {
   background:
