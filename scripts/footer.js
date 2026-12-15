@@ -49,7 +49,6 @@ const FOOTER_CONFIG = {
       ],
     },
   ],
-  wordmark: "Konsalta",
   copyright: "© 2026 Konsalta. All rights reserved.",
   credit: "Developed by Momentum Labs CLG.",
 };
@@ -115,11 +114,6 @@ document.addEventListener("DOMContentLoaded", () => {
     topWrap.append(nav);
   });
 
-  const wordmark = document.createElement("p");
-  wordmark.className = "foot-word";
-  wordmark.setAttribute("aria-hidden", "true");
-  wordmark.textContent = FOOTER_CONFIG.wordmark;
-
   const bottomWrap = document.createElement("div");
   bottomWrap.className = "wrap foot-bottom";
 
@@ -141,5 +135,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   bottomWrap.append(copyrightSpan, creditSpan, toTopBtn);
-  footer.replaceChildren(topWrap, wordmark, bottomWrap);
+  footer.replaceChildren(topWrap, bottomWrap);
 });

@@ -956,15 +956,6 @@ h2 {
   color: var(--orange-light);
   transform: translateX(4px);
 }
-.foot-word {
-  margin: clamp(24px, 4vw, 48px) 0 -0.12em;
-  text-align: center;
-  user-select: none;
-  font: 800 clamp(4rem, 19vw, 17rem)/0.8 var(--font-head);
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
-}
 .foot-bottom {
   display: flex;
   flex-wrap: wrap;
