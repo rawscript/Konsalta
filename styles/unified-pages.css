@@ -157,6 +157,32 @@ body:has(.consultant-form) {
   color: #fff;
 }
 
+.governance-hero .badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy-deep);
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.governance-hero .badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
 .governance-hero-inner {
   width: min(100% - 40px, 1240px);
   margin-inline: auto;
@@ -219,6 +245,22 @@ body:has(.consultant-form) {
   background: var(--bg);
 }
 
+.section-intro {
+  max-width: 760px;
+  margin: 0 0 28px;
+  color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.panel .in {
+  width: 100%;
+}
+
+.panel h2 {
+  color: inherit;
+}
+
 .item {
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -268,8 +310,46 @@ body:has(.consultant-form) {
     min-height: 390px;
   }
 
+  .governance-hero-inner {
+    width: min(100% - 32px, 1240px);
+    padding-block: 48px;
+  }
+
   .governance-hero h1 {
-    font-size: clamp(48px, 16vw, 72px);
+    margin-block: 14px 18px;
+    font-size: 32px;
+  }
+
+  .governance-hero-copy p {
+    max-width: 34em;
+  }
+
+  .strip {
+    top: 68px;
+    font-size: 0.82rem;
+  }
+
+  .strip a {
+    min-height: 58px;
+    display: grid;
+    place-items: center;
+  }
+
+  .sec {
+    scroll-margin-top: 126px;
+  }
+
+  .panel {
+    min-height: 150px;
+  }
+
+  .panel h2 {
+    max-width: 11em;
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .body {
+    padding-block: 28px;
   }
 
   .progress-container {
